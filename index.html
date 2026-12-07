@@ -1,198 +1,85 @@
 <!doctype html>
 <html lang="zh-Hans">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8fbff">
-  <meta name="description" content="图注是 Mac、iPhone 和 iPad 上的轻量图片标注工具。快捷截图、加文字、画箭头，把想法直接标在图片上。">
-  <title>图注 — 有图，说得更清楚。</title>
-  <link rel="preconnect" href="https://motionsites.org">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='9' fill='%23f5faff' stroke='%23bfdcf7'/%3E%3Cpath d='M7 13V8h5m8 16h5v-5M10 22 22 10m-8 0h8v8' fill='none' stroke='%230c5ebc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="图注是一款轻量的截图标注工具。快速截图，画箭头，写说明，复制成图。提供 Mac 和 Windows 版本。">
+  <meta property="og:title" content="图注 — 把意思标在图上">
+  <meta property="og:description" content="截图、标注、发出去。支持 Mac 和 Windows。">
+  <meta property="og:image" content="https://calibg.github.io/tuzhu-site/assets/editor.webp">
+  <title>图注 — 把意思标在图上</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='9' fill='%23e8f4ff'/%3E%3Cpath d='M7 13V8h5m8 16h5v-5M10 22 22 10m-8 0h8v8' fill='none' stroke='%230b64c7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body>
-  <video id="bg-video" class="bg-video" aria-hidden="true" autoplay muted loop playsinline preload="auto"
-         src="https://motionsites.org/assets/prompt-media/a47102c095df0c25357f.mp4"></video>
-  <svg class="glass-defs" width="0" height="0" aria-hidden="true" focusable="false">
-  <defs>
-    <filter id="sky-grade" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feColorMatrix type="matrix"
-        values=".28 .47 .05 0 .37
-                .10 .67 .05 0 .39
-                .09 .46 .31 0 .41
-                0   0   0   1 0"/>
-    </filter>
-    <filter id="liquid-glass-refraction"
-            x="-30%" y="-30%" width="160%" height="160%"
-            color-interpolation-filters="sRGB">
-
-      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.015" numOctaves="3" result="noise" />
-
-      <feColorMatrix in="SourceAlpha" type="matrix" result="boosted_alpha"
-        values="0 0 0 0 0
-                0 0 0 0 0
-                0 0 0 0 0
-                0 0 0 100 0" />
-
-      <feGaussianBlur in="boosted_alpha" stdDeviation="45" result="blurred_alpha" />
-
-      <feComponentTransfer in="blurred_alpha" result="edge_mask">
-        <feFuncA type="linear" slope="-1.3" intercept="1" />
-      </feComponentTransfer>
-
-      <feComposite in="noise" in2="edge_mask" operator="arithmetic"
-                   k1="1" k2="0" k3="0" k4="0" result="masked_noise" />
-
-      <!-- chromatic dispersion: one displacement pass per channel -->
-      <feDisplacementMap in="SourceGraphic" in2="masked_noise" scale="65"
-                         xChannelSelector="R" yChannelSelector="G" result="red_displaced" />
-      <feColorMatrix in="red_displaced" type="matrix" result="red"
-        values="1 0 0 0 0
-                0 0 0 0 0
-                0 0 0 0 0
-                0 0 0 1 0" />
-
-      <feDisplacementMap in="SourceGraphic" in2="masked_noise" scale="56"
-                         xChannelSelector="R" yChannelSelector="G" result="green_displaced" />
-      <feColorMatrix in="green_displaced" type="matrix" result="green"
-        values="0 0 0 0 0
-                0 1 0 0 0
-                0 0 0 0 0
-                0 0 0 1 0" />
-
-      <feDisplacementMap in="SourceGraphic" in2="masked_noise" scale="47"
-                         xChannelSelector="R" yChannelSelector="G" result="blue_displaced" />
-      <feColorMatrix in="blue_displaced" type="matrix" result="blue"
-        values="0 0 0 0 0
-                0 0 0 0 0
-                0 0 1 0 0
-                0 0 0 1 0" />
-
-      <feBlend in="red" in2="green" mode="screen" result="rg" />
-      <feBlend in="rg" in2="blue" mode="screen" result="chromatic_dispersion" />
-    </filter>
-  </defs>
-</svg>
-  <svg class="glass-defs" aria-hidden="true" focusable="false" width="0" height="0">
-    <symbol id="icon-mark" viewBox="0 0 24 24"><path d="M3.5 9V5a1.5 1.5 0 0 1 1.5-1.5h4m6 17h4a1.5 1.5 0 0 0 1.5-1.5v-4M7 17 17.5 6.5m-7 0h7v7"/></symbol>
-    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
-    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></symbol>
-    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/></symbol>
-    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"/></symbol>
-    <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.6 6.3M4 5v6h6"/></symbol>
-    <symbol id="icon-desktop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 21h6m-3-4v4"/></symbol>
-    <symbol id="icon-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/></symbol>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 24 24"><path d="M3.5 8.5V5A1.5 1.5 0 0 1 5 3.5h3.5m7 17H19a1.5 1.5 0 0 0 1.5-1.5v-3.5M7 17 17.5 6.5m-7 0h7v7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="mac" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 21h6m-3-4v4"/></symbol>
+    <symbol id="windows" viewBox="0 0 24 24"><path d="M4 5.5 11 4v7H4zm9-2L20 2v9h-7zm-9 9.5h7v7l-7-1.5zm9 0h7v9l-7-1.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="capture" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="annotate" viewBox="0 0 24 24"><path d="m4 20 2-6L17 3l4 4L10 18l-6 2zm10-14 4 4"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/></symbol>
   </svg>
-
-  <main id="page" class="hero">
-    <div class="rule rule--left" aria-hidden="true"><span></span><i></i><span></span><i></i><span></span></div>
-    <div class="rule rule--right" aria-hidden="true"><span></span><i></i><span></span><i></i><span></span></div>
-
-    <nav class="nav" aria-label="主导航">
-      <button class="nav-action" id="menu-open" aria-label="打开菜单" aria-expanded="false" aria-controls="menu">
-        <svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg><span>菜单</span>
-      </button>
-      <a class="wordmark" aria-label="图注首页" href="./">
-        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#icon-mark"/></svg></span><span>图注</span>
-      </a>
-      <button class="nav-action nav-action--right" data-info="guide"><span>使用说明</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
-    </nav>
-
-    <div class="hero-bottom">
-      <section class="lede" aria-labelledby="page-title">
-        <p class="platform-line"><span></span>适用于 Mac、iPhone 和 iPad</p>
-        <h1 id="page-title">有图，<br>说得更清楚。</h1>
-        <p class="lede-body">截一张图，写一句话，画一支箭头。把要改的地方直接标给同事或 AI。</p>
-        <button type="button" class="chamfer" id="try-demo">
-          <span class="chamfer__glass" aria-hidden="true"></span>
-          <svg class="chamfer__outline" viewBox="0 0 260 48" preserveAspectRatio="none" aria-hidden="true">
-            <polygon points="14,0 260,0 260,34 246,48 0,48 0,14" fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
-          </svg>
-          <span>试试标注</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
-        </button>
-      </section>
-
-      <aside class="card" data-glass-card aria-labelledby="demo-title">
-        <div id="dup-video-container" aria-hidden="true"><canvas id="dup-image"></canvas></div>
-        <div class="card__frost" aria-hidden="true"></div>
-        <div class="card-content">
-          <header class="card-head">
-            <h2 id="demo-title">一张图，说明白</h2>
-            <button type="button" id="annotation-toggle" class="segment" role="switch" aria-checked="true"
-                    aria-label="显示标注"><span>原图</span><span>标注</span></button>
-          </header>
-          <div id="demo" class="demo" aria-label="截图标注演示">
-            <div class="mock-window" aria-hidden="true">
-              <div class="mock-top"><span class="traffic"><i></i><i></i><i></i></span><span>项目概览</span><i class="mock-spacer"></i></div>
-              <div class="mock-body">
-                <div class="mock-side"><i></i><i></i><i></i></div>
-                <div class="mock-main">
-                  <div class="mock-heading"><span>工作台</span><span class="mock-target" id="demo-target" aria-hidden="true">+ 新建</span></div>
-                  <div class="mock-row"><i></i><span></span><b></b></div>
-                  <div class="mock-row"><i></i><span></span><b></b></div>
-                </div>
-              </div>
-            </div>
-            <svg id="annotation-arrow" class="annotation-arrow" aria-hidden="true"><path/></svg>
-            <button type="button" class="annotation" id="annotation" aria-label="主按钮放这里，可拖动，也可用方向键移动">主按钮放这里</button>
-          </div>
-          <footer class="card-foot">
-            <span id="demo-hint">按住蓝色文字标注，拖到合适的位置</span>
-            <button type="button" class="icon-button" id="demo-reset" aria-label="重置标注位置"><svg class="icon" aria-hidden="true"><use href="#icon-reset"/></svg></button>
-          </footer>
+  <header class="header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="#top" aria-label="图注首页"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#mark"/></svg></span>图注</a>
+      <nav aria-label="网站导航"><a href="#features">功能</a><a href="#download" class="nav-download">下载</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero frame" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">把意思<span>标在图上。</span></h1>
+        <p>截图，画一支箭头，写一句说明。<br class="mobile-break">把要改的地方直接发给同事或 AI。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#download"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>下载图注</a>
+          <a class="button button-text" href="#features">了解功能<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
-      </aside>
-    </div>
-
-    <footer class="site-foot">
-      <span>图片在设备上处理</span>
-      <button type="button" class="motion-button" id="motion-control" aria-label="暂停背景动画">
-        <svg class="icon" aria-hidden="true"><use href="#icon-pause"/></svg><span>暂停背景</span>
-      </button>
-    </footer>
-  </main>
-
-  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="网站菜单" aria-hidden="true" inert>
-    <div class="menu-backdrop" id="menu-backdrop"></div>
-    <div class="menu-panel">
-      <button type="button" id="menu-close" class="nav-action"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>关闭</button>
-      <div class="menu-nav" aria-label="栏目">
-        <button class="menu-link" data-home>首页<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
-        <button class="menu-link" data-info="features">功能<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
-        <button class="menu-link" data-info="guide">使用说明<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
-        <button class="menu-link" data-info="platforms">支持平台<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
-        <button class="menu-link" data-info="privacy">隐私<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
       </div>
-      <footer class="menu-foot"><span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#icon-mark"/></svg></span>图注</footer>
-    </div>
-  </div>
-
-  <dialog class="info" id="info" aria-labelledby="info-title">
-    <div class="info-header"><h2 id="info-title"></h2><button type="button" id="info-close" class="icon-button" aria-label="关闭说明"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></div>
-    <div id="info-body" class="info-body"></div>
-  </dialog>
-
-  <template id="features">
-    <div><h3>一键截图</h3><p>在 Mac 上设置全局快捷键。截取光标所在的屏幕后，图注直接打开裁剪工具。</p></div>
-    <div><h3>把说明标在图上</h3><p>画箭头、手绘线条、添加文字。文字的颜色、字号、底色都能调整，放好后还可以拖动。</p></div>
-    <div><h3>复制、拖出、保存</h3><p>复制原分辨率 PNG 到剪贴板，在 Mac 上也可将成图拖进 Finder 或其他应用。</p></div>
-  </template>
-  <template id="guide">
-    <div><h3>Mac</h3><p>默认按 <kbd>⌃</kbd><kbd>⌥</kbd><kbd>E</kbd> 截图并打开裁剪。可在图注设置换成自己的组合键。首次截图需要在系统设置中允许屏幕访问。</p></div>
-    <div><h3>iPhone 和 iPad</h3><p>在「快捷指令」里把图片传给「编辑图片」，或把「拍摄截屏」的结果传给「裁剪截屏」。编辑完成后，可复制成图或保存到相册。</p></div>
-    <div><h3>调整文字</h3><p>在「文字」或「选择」工具下按住已有文字就能移动，撤销一次即可回到原位。</p></div>
-  </template>
-  <template id="platforms">
-    <div class="platform-entry"><svg class="icon" aria-hidden="true"><use href="#icon-desktop"/></svg><div><h3>Mac</h3><p>macOS 15 或更新版本</p></div></div>
-    <div class="platform-entry"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg><div><h3>iPhone 和 iPad</h3><p>iOS 18 / iPadOS 18 或更新版本</p></div></div>
-    <p>公开下载尚未开放。</p>
-  </template>
-  <template id="privacy">
-    <div><h3>图片在本机处理</h3><p>截图、标注和导出都在设备上完成。图片不会由图注上传。</p></div>
-    <div><h3>在需要时授权</h3><p>Mac 的截图功能使用系统屏幕访问权限。iPhone 和 iPad 保存成图时请求相册添加权限。</p></div>
-  </template>
-  <script type="module" src="./glass-card.js"></script>
-  <script type="module" src="./ui.js"></script>
+      <figure class="product-stage" aria-label="图注图片编辑器">
+        <div class="window-preview">
+          <img src="./assets/editor.webp" width="1920" height="1200" fetchpriority="high" alt="图注 Mac 编辑器。蓝色箭头指向示例界面的主按钮，文字标注为「把主按钮移到这里」。">
+        </div>
+      </figure>
+    </section>
+    <section id="features" class="features frame" aria-labelledby="features-title">
+      <div class="section-heading"><h2 id="features-title">从截图到发出。<br><span>三个动作就够。</span></h2></div>
+      <div class="steps">
+        <article><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#capture"/></svg></span><h3>快捷截图</h3><p>按下全局快捷键，截取光标所在的屏幕，然后直接进入裁剪。</p></article>
+        <article><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#annotate"/></svg></span><h3>就地标注</h3><p>写文字、画箭头，也可以自由手绘。已放在图上的文字还能拖动调整。</p></article>
+        <article><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></span><h3>复制成图</h3><p>复制、保存或直接把成图拖到其他应用，导出原分辨率 PNG。</p></article>
+      </div>
+    </section>
+    <section id="download" class="download" aria-labelledby="download-title">
+      <div class="frame download-inner">
+        <div class="section-heading"><h2 id="download-title">下载图注。</h2><p>选择设备，解压即可打开。</p></div>
+        <div class="editions">
+          <article class="edition">
+            <svg class="icon edition-icon" aria-hidden="true"><use href="#mac"/></svg><h3>Mac</h3>
+            <p>macOS 15 及以上 · Apple 芯片和 Intel</p>
+            <a class="button button-primary" href="https://github.com/CaliBG/tuzhu-site/releases/download/v0.1.7/Tuzhu-0.1.7-macOS.zip" data-download="mac">
+              <svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>下载 Mac 版
+            </a>
+          </article>
+          <article class="edition">
+            <svg class="icon edition-icon" aria-hidden="true"><use href="#windows"/></svg><h3>Windows</h3>
+            <p>Windows 11 · 免安装版</p>
+            <div class="edition-actions">
+              <a class="button button-primary" href="https://github.com/CaliBG/tuzhu-site/releases/download/v0.1.7/Tuzhu-0.1.7-Windows-x64.zip" data-download="win-x64"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>下载 x64 版</a>
+              <a class="button button-outline" href="https://github.com/CaliBG/tuzhu-site/releases/download/v0.1.7/Tuzhu-0.1.7-Windows-arm64.zip" data-download="win-arm64">ARM64</a>
+            </div>
+          </article>
+        </div>
+        <div class="download-foot"><a href="https://github.com/CaliBG/tuzhu-site/releases/tag/v0.1.7">版本 0.1.7 · 发布说明<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><span>图片在本机处理</span></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer frame">
+    <a class="wordmark" href="#top"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#mark"/></svg></span>图注</a>
+    <a href="https://github.com/CaliBG/tuzhu-site/issues">反馈问题<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
 </body>
 </html>
